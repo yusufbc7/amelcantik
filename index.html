@@ -1,0 +1,2653 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Buat Amel Cantik💙</title>
+
+  <!-- Google Fonts: Romantic Editorial & Script + Clean Modern Sans-Serif -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    /* ==========================================================================
+       1. CSS VARIABLES & THEME TOKENS
+       ========================================================================== */
+    :root {
+      --light-blue: #BDE0FE;
+      --soft-blue: #A2D2FF;
+      --white: #FFFFFF;
+      --pale-blue: #EAF6FF;
+      --navy: #355C7D;
+      --navy-deep: #24425C;
+      --text-main: #2B455C;
+      --text-muted: #5A7690;
+      --glass-bg: rgba(255, 255, 255, 0.72);
+      --glass-bg-strong: rgba(255, 255, 255, 0.88);
+      --glass-border: rgba(162, 210, 255, 0.55);
+      --shadow-soft: 0 18px 45px rgba(53, 92, 125, 0.10);
+      --shadow-hover: 0 24px 55px rgba(53, 92, 125, 0.16);
+
+      --font-serif: 'Cormorant Garamond', Georgia, serif;
+      --font-script: 'Great Vibes', cursive;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+      --radius-lg: 28px;
+      --radius-md: 20px;
+      --radius-sm: 14px;
+      --transition-smooth: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* ==========================================================================
+       2. RESET & BASE STYLES
+       ========================================================================== */
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+      overflow-x: hidden;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      color: var(--text-main);
+      background: linear-gradient(180deg, var(--pale-blue) 0%, var(--white) 35%, var(--pale-blue) 70%, var(--light-blue) 100%);
+      line-height: 1.75;
+      overflow-x: hidden;
+      min-height: 100vh;
+      position: relative;
+      transition: background 1.2s ease;
+    }
+
+    /* Enhanced Romantic Glow when Amelia clicks "YES, I DO!" */
+    body.said-yes {
+      background: linear-gradient(180deg, #E3F3FF 0%, #FFF7FA 35%, #EAF6FF 70%, #BDE0FE 100%);
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    button {
+      font-family: var(--font-sans);
+      cursor: pointer;
+      border: none;
+      outline: none;
+    }
+
+    /* ==========================================================================
+       3. TOP PROGRESS BAR & SIDE STORY NAVIGATION
+       ========================================================================== */
+    .scroll-progress-track {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      background: rgba(189, 224, 254, 0.35);
+      z-index: 1000;
+    }
+
+    .scroll-progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--soft-blue), var(--navy));
+      border-radius: 0 4px 4px 0;
+      transition: width 0.15s ease-out;
+    }
+
+    .chapter-nav {
+      position: fixed;
+      right: 22px;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 900;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      padding: 12px 8px;
+      background: rgba(255, 255, 255, 0.55);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid var(--glass-border);
+      border-radius: 999px;
+      box-shadow: 0 8px 25px rgba(53, 92, 125, 0.08);
+    }
+
+    .chapter-dot {
+      position: relative;
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: rgba(53, 92, 125, 0.25);
+      transition: var(--transition-smooth);
+      display: block;
+    }
+
+    .chapter-dot:hover,
+    .chapter-dot.active {
+      background: var(--navy);
+      transform: scale(1.3);
+      box-shadow: 0 0 0 4px rgba(162, 210, 255, 0.45);
+    }
+
+    .chapter-dot::before {
+      content: attr(data-label);
+      position: absolute;
+      right: 24px;
+      top: 50%;
+      transform: translateY(-50%) translateX(6px);
+      background: var(--navy);
+      color: var(--white);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      padding: 4px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+    }
+
+    .chapter-dot:hover::before {
+      opacity: 1;
+      transform: translateY(-50%) translateX(0);
+    }
+
+    /* ==========================================================================
+       4. FLOATING CONTROLS (MUSIC PLAYER & BACK TO TOP)
+       ========================================================================== */
+    .floating-controls {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      z-index: 950;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .music-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 18px;
+      border-radius: 999px;
+      background: var(--glass-bg-strong);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--soft-blue);
+      color: var(--navy);
+      font-size: 0.85rem;
+      font-weight: 600;
+      box-shadow: 0 10px 28px rgba(53, 92, 125, 0.14);
+      transition: var(--transition-smooth);
+    }
+
+    .music-btn:hover {
+      transform: translateY(-2px);
+      background: var(--white);
+      box-shadow: 0 14px 32px rgba(53, 92, 125, 0.2);
+    }
+
+    .equalizer {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 2.5px;
+      height: 14px;
+      width: 14px;
+    }
+
+    .equalizer span {
+      display: block;
+      width: 3px;
+      height: 5px;
+      background: var(--navy);
+      border-radius: 2px;
+      transition: height 0.2s ease;
+    }
+
+    .music-btn.playing .equalizer span:nth-child(1) {
+      animation: eqBounce 0.7s ease-in-out infinite alternate;
+    }
+    .music-btn.playing .equalizer span:nth-child(2) {
+      animation: eqBounce 0.5s ease-in-out 0.15s infinite alternate;
+    }
+    .music-btn.playing .equalizer span:nth-child(3) {
+      animation: eqBounce 0.65s ease-in-out 0.3s infinite alternate;
+    }
+
+    @keyframes eqBounce {
+      0% { height: 4px; }
+      100% { height: 14px; }
+    }
+
+    .back-to-top {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--navy);
+      color: var(--white);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 10px 25px rgba(53, 92, 125, 0.22);
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(12px);
+      transition: var(--transition-smooth);
+    }
+
+    .back-to-top.visible {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    .back-to-top:hover {
+      background: var(--navy-deep);
+      transform: translateY(-3px);
+    }
+
+    /* Subtle Toast Notification for Audio Fallback */
+    .toast-note {
+      position: fixed;
+      bottom: 78px;
+      right: 22px;
+      background: var(--navy);
+      color: var(--white);
+      font-size: 0.82rem;
+      padding: 10px 16px;
+      border-radius: 14px;
+      box-shadow: 0 10px 25px rgba(53, 92, 125, 0.22);
+      opacity: 0;
+      transform: translateY(8px);
+      pointer-events: none;
+      transition: all 0.3s ease;
+      z-index: 960;
+      max-width: 280px;
+    }
+
+    .toast-note.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ==========================================================================
+       5. AMBIENT FLOATING DECORATIONS & DESKTOP HEART CURSOR
+       ========================================================================== */
+    .ambient-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 1;
+    }
+
+    .ambient-particle {
+      position: absolute;
+      bottom: -40px;
+      opacity: 0;
+      animation: floatUp linear infinite;
+      will-change: transform, opacity;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) rotate(0deg) scale(0.85);
+        opacity: 0;
+      }
+      15% {
+        opacity: 0.65;
+      }
+      85% {
+        opacity: 0.55;
+      }
+      100% {
+        transform: translateY(-112vh) rotate(360deg) scale(1.1);
+        opacity: 0;
+      }
+    }
+
+    /* Custom Desktop Heart Cursor */
+    .custom-cursor {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 22px;
+      height: 22px;
+      pointer-events: none;
+      z-index: 9999;
+      transform: translate(-50%, -50%);
+      transition: transform 0.12s ease-out, opacity 0.2s ease;
+      opacity: 0;
+      display: none;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .custom-cursor {
+        display: block;
+      }
+    }
+
+    .custom-cursor.active {
+      opacity: 0.9;
+    }
+
+    .custom-cursor.hovering {
+      transform: translate(-50%, -50%) scale(1.45);
+    }
+
+    /* ==========================================================================
+       6. SHARED SECTION LAYOUT & REVEAL ANIMATIONS
+       ========================================================================== */
+    section {
+      position: relative;
+      z-index: 2;
+      min-height: 100vh;
+      padding: 96px 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1040px;
+      margin: 0 auto;
+    }
+
+    .chapter-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 16px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.8);
+      border: 1px solid var(--soft-blue);
+      color: var(--navy);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+      box-shadow: 0 4px 14px rgba(162, 210, 255, 0.25);
+    }
+
+    .section-title {
+      font-family: var(--font-serif);
+      font-size: clamp(2.1rem, 4.5vw, 3.3rem);
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1.2;
+      margin-bottom: 16px;
+    }
+
+    .section-subtitle {
+      font-size: clamp(1rem, 2vw, 1.12rem);
+      color: var(--text-muted);
+      max-width: 640px;
+      margin: 0 auto 40px;
+    }
+
+    .glass-card {
+      background: var(--glass-bg);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-soft);
+    }
+
+    /* Intersection Observer Reveal States */
+    .reveal {
+      opacity: 0;
+      transform: translateY(32px);
+      transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1), transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .reveal-delay-1 { transition-delay: 0.15s; }
+    .reveal-delay-2 { transition-delay: 0.3s; }
+    .reveal-delay-3 { transition-delay: 0.45s; }
+
+    /* Primary Romantic Button */
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 15px 34px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--navy) 0%, #4A7BA6 100%);
+      color: var(--white);
+      font-size: 1rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      box-shadow: 0 12px 30px rgba(53, 92, 125, 0.25);
+      transition: var(--transition-smooth);
+      min-height: 50px;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-3px) scale(1.02);
+      box-shadow: 0 18px 38px rgba(53, 92, 125, 0.32);
+    }
+
+    .btn-primary:active {
+      transform: translateY(0) scale(0.99);
+    }
+
+    /* ==========================================================================
+       7. SECTION 1 — OUR STORY BEGINS
+       ========================================================================== */
+    #section-1 {
+      background: radial-gradient(circle at 20% 20%, rgba(255, 255, 255, 0.95) 0%, rgba(234, 246, 255, 0.85) 45%, rgba(189, 224, 254, 0.75) 100%);
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .hero-card {
+      max-width: 760px;
+      padding: clamp(36px, 6vw, 68px) clamp(24px, 5vw, 56px);
+      position: relative;
+    }
+
+    .hero-script {
+      font-family: var(--font-script);
+      font-size: clamp(2.1rem, 4.5vw, 3rem);
+      color: var(--navy);
+      margin-bottom: 6px;
+      opacity: 0.9;
+    }
+
+    .hero-title {
+      font-family: var(--font-serif);
+      font-size: clamp(2.4rem, 5.5vw, 4rem);
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1.15;
+      margin-bottom: 22px;
+    }
+
+    .hero-line-1 {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: clamp(1.25rem, 2.6vw, 1.65rem);
+      color: var(--navy);
+      margin-bottom: 10px;
+    }
+
+    .hero-line-2 {
+      font-size: clamp(1rem, 2vw, 1.15rem);
+      color: var(--text-muted);
+      margin-bottom: 36px;
+    }
+
+    .hero-fade-1 { animation: heroFadeIn 1s ease forwards 0.15s; opacity: 0; }
+    .hero-fade-2 { animation: heroFadeIn 1s ease forwards 0.45s; opacity: 0; }
+    .hero-fade-3 { animation: heroFadeIn 1s ease forwards 0.75s; opacity: 0; }
+    .hero-fade-4 { animation: heroFadeIn 1s ease forwards 1.05s; opacity: 0; }
+
+    @keyframes heroFadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* ==========================================================================
+       8. SECTION 2 — THE FIRST MESSAGE (SCRAPBOOK FRAME)
+       ========================================================================== */
+    #section-2 {
+      background: linear-gradient(180deg, rgba(189, 224, 254, 0.35) 0%, var(--white) 50%, var(--pale-blue) 100%);
+    }
+
+    .story-split {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: clamp(32px, 5vw, 64px);
+      align-items: center;
+    }
+
+    /* Digital Scrapbook Photo Card */
+    .scrapbook-wrapper {
+      position: relative;
+      max-width: 380px;
+      margin: 0 auto;
+      padding: 18px 18px 28px;
+      background: var(--white);
+      border-radius: 16px;
+      border: 1px solid rgba(162, 210, 255, 0.6);
+      box-shadow: 0 20px 45px rgba(53, 92, 125, 0.14);
+      transform: rotate(-2deg);
+      transition: var(--transition-smooth);
+    }
+
+    .scrapbook-wrapper:hover {
+      transform: rotate(0deg) translateY(-4px);
+      box-shadow: var(--shadow-hover);
+    }
+
+    /* Washi Tape Top Decoration */
+    .washi-tape {
+      position: absolute;
+      top: -14px;
+      left: 50%;
+      transform: translateX(-50%) rotate(2deg);
+      width: 120px;
+      height: 28px;
+      background: rgba(162, 210, 255, 0.65);
+      border-left: 2px dashed rgba(255, 255, 255, 0.7);
+      border-right: 2px dashed rgba(255, 255, 255, 0.7);
+      backdrop-filter: blur(4px);
+      z-index: 3;
+    }
+
+    .scrapbook-date-tag {
+      position: absolute;
+      top: 14px;
+      right: -12px;
+      background: var(--navy);
+      color: var(--white);
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 5px 14px;
+      border-radius: 999px;
+      transform: rotate(5deg);
+      box-shadow: 0 6px 16px rgba(53, 92, 125, 0.22);
+      z-index: 3;
+    }
+
+    .scrapbook-sticker-heart {
+      position: absolute;
+      bottom: -14px;
+      left: -12px;
+      width: 46px;
+      height: 46px;
+      background: var(--pale-blue);
+      border: 2px solid var(--white);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+      box-shadow: 0 8px 18px rgba(53, 92, 125, 0.16);
+      transform: rotate(-10deg);
+      z-index: 3;
+    }
+
+    .photo-frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      border-radius: 10px;
+      overflow: hidden;
+      background: linear-gradient(135deg, var(--pale-blue) 0%, var(--light-blue) 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.7s ease;
+    }
+
+    .scrapbook-wrapper:hover .photo-frame img {
+      transform: scale(1.03);
+    }
+
+    /* Aesthetic Fallback Placeholder when local image isn't added yet */
+    .photo-placeholder {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px;
+      width: 100%;
+      height: 100%;
+      color: var(--navy);
+      background: linear-gradient(145deg, #F5FAFF 0%, #DCEEFF 100%);
+      border: 2px dashed var(--soft-blue);
+      border-radius: 10px;
+    }
+
+    .photo-frame.is-missing img {
+      display: none;
+    }
+
+    .photo-frame.is-missing .photo-placeholder {
+      display: flex;
+    }
+
+    .placeholder-icon {
+      font-size: 2.5rem;
+      margin-bottom: 10px;
+    }
+
+    .placeholder-title {
+      font-family: var(--font-serif);
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .placeholder-path {
+      font-size: 0.78rem;
+      background: rgba(255, 255, 255, 0.85);
+      padding: 4px 10px;
+      border-radius: 999px;
+      color: var(--text-muted);
+      border: 1px solid var(--soft-blue);
+    }
+
+    .scrapbook-caption {
+      margin-top: 14px;
+      text-align: center;
+      font-family: var(--font-script);
+      font-size: 1.65rem;
+      color: var(--navy);
+    }
+
+    .narrative-box {
+      padding: clamp(28px, 4vw, 44px);
+    }
+
+    .narrative-lead {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: clamp(1.3rem, 2.5vw, 1.6rem);
+      font-weight: 600;
+      color: var(--navy);
+      margin-bottom: 18px;
+    }
+
+    .narrative-box p {
+      margin-bottom: 16px;
+      font-size: 1.03rem;
+      color: var(--text-main);
+    }
+
+    .narrative-quote {
+      margin-top: 22px;
+      padding-left: 18px;
+      border-left: 3px solid var(--soft-blue);
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 1.25rem;
+      color: var(--navy);
+    }
+
+    /* ==========================================================================
+       9. SECTION 3 — THE FIRST MEETING (LARGER POLAROID FOCUS)
+       ========================================================================== */
+    #section-3 {
+      background: linear-gradient(180deg, var(--pale-blue) 0%, var(--white) 55%, var(--pale-blue) 100%);
+    }
+
+    .meeting-layout {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: clamp(36px, 5vw, 68px);
+      align-items: center;
+    }
+
+    /* Prominent Polaroid Frame */
+    .polaroid-card {
+      position: relative;
+      width: 100%;
+      max-width: 460px;
+      margin: 0 auto;
+      background: var(--white);
+      padding: 20px 20px 42px;
+      border-radius: 10px;
+      box-shadow: 0 25px 60px rgba(53, 92, 125, 0.16), 0 4px 14px rgba(53, 92, 125, 0.06);
+      border: 1px solid rgba(189, 224, 254, 0.7);
+      transform: rotate(2.4deg);
+      transition: var(--transition-smooth);
+    }
+
+    .polaroid-card:hover {
+      transform: rotate(0deg) scale(1.015);
+      box-shadow: 0 30px 70px rgba(53, 92, 125, 0.22);
+    }
+
+    .polaroid-pin {
+      position: absolute;
+      top: -12px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #BDE0FE, #355C7D);
+      box-shadow: 0 4px 10px rgba(36, 66, 92, 0.35);
+      z-index: 4;
+    }
+
+    .polaroid-photo-frame {
+      aspect-ratio: 4 / 3;
+      border-radius: 4px;
+    }
+
+    .polaroid-footer {
+      margin-top: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 6px;
+    }
+
+    .polaroid-caption {
+      font-family: var(--font-script);
+      font-size: 1.9rem;
+      color: var(--navy);
+      line-height: 1.1;
+    }
+
+    .polaroid-tag {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      background: var(--pale-blue);
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+
+    /* ==========================================================================
+       10. SECTION 4 — A LITTLE GARDEN FOR YOU (INTERACTIVE BOUQUET BUILDER)
+       ========================================================================== */
+    #section-4 {
+      background: linear-gradient(180deg, var(--pale-blue) 0%, #F4FAFF 50%, var(--white) 100%);
+    }
+
+    .garden-header {
+      text-align: center;
+      margin-bottom: 36px;
+    }
+
+    .garden-workspace {
+      display: grid;
+      grid-template-columns: 1.15fr 0.95fr;
+      gap: 32px;
+      align-items: start;
+    }
+
+    /* Flower Selection Cards Grid */
+    .flower-picker-panel {
+      padding: 28px;
+    }
+
+    .picker-instruction {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 20px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid rgba(162, 210, 255, 0.45);
+    }
+
+    .picker-instruction span {
+      font-weight: 600;
+      color: var(--navy);
+      font-size: 0.95rem;
+    }
+
+    .flower-count-pill {
+      background: var(--navy);
+      color: var(--white);
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 5px 14px;
+      border-radius: 999px;
+    }
+
+    .flower-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(135px, 1fr));
+      gap: 14px;
+    }
+
+    .flower-card {
+      background: rgba(255, 255, 255, 0.9);
+      border: 1.5px solid rgba(162, 210, 255, 0.55);
+      border-radius: var(--radius-md);
+      padding: 16px 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      transition: var(--transition-smooth);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .flower-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--navy);
+      background: var(--white);
+      box-shadow: 0 12px 26px rgba(53, 92, 125, 0.12);
+    }
+
+    .flower-card:active {
+      transform: scale(0.96);
+    }
+
+    .flower-card-icon {
+      width: 64px;
+      height: 64px;
+      margin-bottom: 10px;
+      transition: transform 0.35s ease;
+    }
+
+    .flower-card:hover .flower-card-icon {
+      transform: scale(1.1) rotate(5deg);
+    }
+
+    .flower-card-name {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1.3;
+      margin-bottom: 4px;
+    }
+
+    .flower-card-meaning {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+    }
+
+    .flower-add-badge {
+      margin-top: 8px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--navy);
+      background: var(--pale-blue);
+      padding: 3px 10px;
+      border-radius: 999px;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+
+    .flower-card:hover .flower-add-badge {
+      background: var(--navy);
+      color: var(--white);
+    }
+
+    /* Live Bouquet Preview Stage */
+    .bouquet-stage-panel {
+      padding: 28px 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      position: relative;
+    }
+
+    .bouquet-canvas-box {
+      position: relative;
+      width: 100%;
+      max-width: 340px;
+      height: 360px;
+      margin: 0 auto 18px;
+      border-radius: var(--radius-md);
+      background: radial-gradient(circle at 50% 45%, #FFFFFF 0%, #EAF6FF 75%, #DCEEFF 100%);
+      border: 1px solid rgba(162, 210, 255, 0.6);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      transition: box-shadow 0.5s ease;
+    }
+
+    .bouquet-canvas-box.completed {
+      box-shadow: 0 0 0 4px rgba(162, 210, 255, 0.55), 0 20px 45px rgba(53, 92, 125, 0.18);
+    }
+
+    .bouquet-empty-hint {
+      position: absolute;
+      top: 26%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 82%;
+      pointer-events: none;
+      transition: opacity 0.35s ease;
+      z-index: 2;
+    }
+
+    .bouquet-empty-hint.hidden {
+      opacity: 0;
+    }
+
+    .bouquet-empty-hint p {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 1.15rem;
+      color: var(--text-muted);
+    }
+
+    #bouquet-svg {
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+
+    /* Pop-in animation for each flower added to bouquet */
+    @keyframes flowerBloomIn {
+      0% {
+        opacity: 0;
+        transform: scale(0.1) translateY(25px);
+      }
+      70% {
+        opacity: 1;
+        transform: scale(1.12) translateY(-3px);
+      }
+      100% {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+      }
+    }
+
+    .bloom-enter {
+      animation: flowerBloomIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+
+    .bouquet-controls {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      margin-bottom: 14px;
+    }
+
+    .btn-secondary {
+      padding: 10px 16px;
+      border-radius: 999px;
+      background: var(--white);
+      border: 1.5px solid var(--soft-blue);
+      color: var(--navy);
+      font-size: 0.84rem;
+      font-weight: 600;
+      transition: var(--transition-smooth);
+      min-height: 42px;
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--pale-blue);
+      border-color: var(--navy);
+    }
+
+    .btn-secondary:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-bouquet-finish {
+      width: 100%;
+      max-width: 300px;
+    }
+
+    /* Bouquet Result Message Card */
+    .bouquet-message-card {
+      margin-top: 28px;
+      padding: 28px 32px;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.95), rgba(234, 246, 255, 0.95));
+      border: 1.5px solid var(--soft-blue);
+      border-radius: var(--radius-lg);
+      text-align: center;
+      max-width: 680px;
+      margin-left: auto;
+      margin-right: auto;
+      box-shadow: var(--shadow-soft);
+      display: none;
+      animation: heroFadeIn 0.7s ease forwards;
+    }
+
+    .bouquet-message-card.visible {
+      display: block;
+    }
+
+    .bouquet-message-card h3 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.5rem, 3vw, 2rem);
+      color: var(--navy);
+      margin-bottom: 12px;
+    }
+
+    .bouquet-message-card p {
+      color: var(--text-main);
+      margin-bottom: 10px;
+      font-size: 1.02rem;
+    }
+
+    .bouquet-message-card .bouquet-closing-quote {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 1.25rem;
+      color: var(--navy);
+      margin-top: 12px;
+      margin-bottom: 0;
+    }
+
+    /* ==========================================================================
+       11. SECTION 5 — WHAT MY HEART WANTS TO SAY (DIGITAL LOVE LETTER)
+       ========================================================================== */
+    #section-5 {
+      background: linear-gradient(180deg, var(--white) 0%, var(--pale-blue) 50%, var(--light-blue) 100%);
+    }
+
+    .letter-container {
+      width: 100%;
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    /* Interactive Envelope Wrapper */
+    .envelope-box {
+      position: relative;
+      background: linear-gradient(145deg, #FFFFFF 0%, #EAF6FF 100%);
+      border: 2px solid var(--soft-blue);
+      border-radius: var(--radius-lg);
+      padding: 44px 28px;
+      text-align: center;
+      box-shadow: var(--shadow-soft);
+      transition: var(--transition-smooth);
+    }
+
+    .envelope-box.opened {
+      display: none;
+    }
+
+    .wax-seal-btn {
+      width: 84px;
+      height: 84px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #A2D2FF, #355C7D);
+      color: var(--white);
+      font-size: 2rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin: 18px auto 16px;
+      box-shadow: 0 12px 28px rgba(53, 92, 125, 0.28), inset 0 2px 6px rgba(255, 255, 255, 0.45);
+      transition: var(--transition-smooth);
+      animation: gentlePulse 2.4s infinite;
+    }
+
+    .wax-seal-btn:hover {
+      transform: scale(1.1) rotate(6deg);
+    }
+
+    @keyframes gentlePulse {
+      0%, 100% { box-shadow: 0 12px 28px rgba(53, 92, 125, 0.25), 0 0 0 0 rgba(162, 210, 255, 0.6); }
+      50% { box-shadow: 0 12px 28px rgba(53, 92, 125, 0.25), 0 0 0 14px rgba(162, 210, 255, 0); }
+    }
+
+    /* Opened Digital Letter Stationery */
+    .letter-paper {
+      display: none;
+      background: var(--white);
+      border: 2px solid var(--light-blue);
+      border-radius: var(--radius-lg);
+      padding: clamp(32px, 6vw, 60px) clamp(24px, 6vw, 56px);
+      box-shadow: 0 24px 60px rgba(53, 92, 125, 0.14);
+      position: relative;
+      background-image: linear-gradient(rgba(189, 224, 254, 0.22) 1px, transparent 1px);
+      background-size: 100% 2.15rem;
+      transform-origin: top center;
+    }
+
+    .letter-paper.open-animate {
+      display: block;
+      animation: letterUnfold 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes letterUnfold {
+      0% {
+        opacity: 0;
+        transform: perspective(900px) rotateX(-16deg) translateY(24px) scale(0.96);
+      }
+      100% {
+        opacity: 1;
+        transform: perspective(900px) rotateX(0deg) translateY(0) scale(1);
+      }
+    }
+
+    .letter-header-decor {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1.5px solid var(--pale-blue);
+      padding-bottom: 18px;
+      margin-bottom: 28px;
+      background: var(--white);
+    }
+
+    .letter-title {
+      font-family: var(--font-serif);
+      font-size: clamp(1.85rem, 3.8vw, 2.5rem);
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .letter-salutation {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 1.4rem;
+      font-weight: 600;
+      color: var(--navy);
+      margin-bottom: 20px;
+    }
+
+    .letter-body p {
+      font-size: 1.04rem;
+      line-height: 1.9;
+      color: var(--text-main);
+      margin-bottom: 18px;
+    }
+
+    .letter-closing-highlight {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 1.25rem;
+      color: var(--navy);
+      font-weight: 600;
+      margin-top: 24px;
+    }
+
+    .letter-signature {
+      margin-top: 34px;
+      padding-top: 20px;
+      border-top: 1px dashed var(--soft-blue);
+      text-align: right;
+    }
+
+    .letter-signature p {
+      font-size: 0.98rem;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .letter-signature .sign-name {
+      font-family: var(--font-script);
+      font-size: 2rem;
+      color: var(--navy);
+    }
+
+    /* ==========================================================================
+       12. SECTION 6 — THE BIG QUESTION (CLIMAX)
+       ========================================================================== */
+    #section-6 {
+      background: radial-gradient(circle at 50% 40%, #FFFFFF 0%, #EAF6FF 50%, #BDE0FE 100%);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .climax-card {
+      position: relative;
+      max-width: 780px;
+      width: 100%;
+      padding: clamp(40px, 6vw, 68px) clamp(22px, 5vw, 54px);
+      background: rgba(255, 255, 255, 0.82);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 2px solid var(--soft-blue);
+      border-radius: 32px;
+      box-shadow: 0 28px 70px rgba(53, 92, 125, 0.16);
+      z-index: 3;
+    }
+
+    /* Slowly Pulsing Centerpiece Heart */
+    .beating-heart-wrap {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 84px;
+      height: 84px;
+      margin-bottom: 18px;
+    }
+
+    .beating-heart {
+      width: 58px;
+      height: 58px;
+      animation: heartbeatSlow 2.2s ease-in-out infinite;
+      filter: drop-shadow(0 8px 18px rgba(53, 92, 125, 0.25));
+    }
+
+    @keyframes heartbeatSlow {
+      0%, 100% { transform: scale(1); }
+      25% { transform: scale(1.16); }
+      40% { transform: scale(1.04); }
+      60% { transform: scale(1.22); }
+    }
+
+    /* Sparkles around Climax Title */
+    .sparkle {
+      position: absolute;
+      color: var(--soft-blue);
+      font-size: 1.2rem;
+      animation: twinkle 2.4s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    .sparkle.s1 { top: 4px; left: 2px; animation-delay: 0s; }
+    .sparkle.s2 { top: 10px; right: 0px; animation-delay: 0.8s; }
+    .sparkle.s3 { bottom: 6px; left: 8px; animation-delay: 1.4s; }
+    .sparkle.s4 { bottom: 4px; right: 6px; animation-delay: 0.4s; }
+
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.25; transform: scale(0.8) rotate(0deg); }
+      50% { opacity: 1; transform: scale(1.25) rotate(20deg); }
+    }
+
+    .climax-title-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      margin-bottom: 10px;
+    }
+
+    .climax-name {
+      font-family: var(--font-script);
+      font-size: clamp(2.4rem, 5.5vw, 3.6rem);
+      color: var(--navy);
+      line-height: 1.15;
+    }
+
+    .climax-question {
+      font-family: var(--font-serif);
+      font-size: clamp(1.9rem, 4.5vw, 3rem);
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1.2;
+      margin-bottom: 20px;
+    }
+
+    .climax-sub {
+      font-size: clamp(1rem, 2.1vw, 1.12rem);
+      color: var(--text-main);
+      max-width: 600px;
+      margin: 0 auto 14px;
+    }
+
+    /* Playful Reaction Message for NO attempts */
+    .playful-hint {
+      min-height: 30px;
+      margin: 18px auto 8px;
+      font-weight: 600;
+      font-size: 0.98rem;
+      color: var(--navy);
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+
+    /* Arena containing YES and escaping NO buttons */
+    .decision-arena {
+      position: relative;
+      width: 100%;
+      max-width: 560px;
+      min-height: 165px;
+      margin: 12px auto 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+      padding: 16px;
+      border-radius: var(--radius-md);
+    }
+
+    .btn-yes {
+      position: relative;
+      z-index: 5;
+      padding: 16px 36px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--navy) 0%, #4C84B5 100%);
+      color: var(--white);
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      box-shadow: 0 14px 32px rgba(53, 92, 125, 0.28);
+      transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.35s ease;
+      min-width: 168px;
+      min-height: 54px;
+    }
+
+    .btn-yes:hover {
+      box-shadow: 0 18px 40px rgba(53, 92, 125, 0.38);
+    }
+
+    .btn-yes.pulse-attention {
+      animation: yesAttentionPulse 0.65s ease;
+    }
+
+    @keyframes yesAttentionPulse {
+      0% { box-shadow: 0 0 0 0 rgba(162, 210, 255, 0.85); }
+      70% { box-shadow: 0 0 0 18px rgba(162, 210, 255, 0); }
+      100% { box-shadow: 0 14px 32px rgba(53, 92, 125, 0.28); }
+    }
+
+    .btn-no {
+      position: relative;
+      z-index: 6;
+      padding: 14px 30px;
+      border-radius: 999px;
+      background: var(--white);
+      border: 1.5px solid var(--soft-blue);
+      color: var(--text-muted);
+      font-size: 0.98rem;
+      font-weight: 600;
+      box-shadow: 0 8px 20px rgba(53, 92, 125, 0.08);
+      transition: left 0.42s cubic-bezier(0.34, 1.56, 0.64, 1),
+                  top 0.42s cubic-bezier(0.34, 1.56, 0.64, 1),
+                  background 0.25s ease,
+                  color 0.25s ease;
+      min-width: 112px;
+      min-height: 48px;
+      user-select: none;
+    }
+
+    .btn-no:hover {
+      border-color: var(--navy);
+      color: var(--navy);
+    }
+
+    /* Final Permanent Banner after closing YES modal */
+    .forever-banner {
+      display: none;
+      margin-top: 26px;
+      padding: 22px 28px;
+      border-radius: var(--radius-md);
+      background: linear-gradient(135deg, var(--pale-blue), var(--white));
+      border: 1.5px solid var(--soft-blue);
+      animation: heroFadeIn 0.8s ease forwards;
+    }
+
+    .forever-banner.visible {
+      display: block;
+    }
+
+    .forever-banner p {
+      font-family: var(--font-serif);
+      font-size: clamp(1.35rem, 3vw, 1.8rem);
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    /* ==========================================================================
+       13. ROMANTIC YES MODAL & CONFETTI CELEBRATION
+       ========================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(36, 66, 92, 0.52);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      z-index: 2000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.45s ease, visibility 0.45s ease;
+    }
+
+    .modal-backdrop.open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .modal-card {
+      background: linear-gradient(160deg, #FFFFFF 0%, #EAF6FF 100%);
+      border: 2px solid var(--soft-blue);
+      border-radius: 30px;
+      max-width: 600px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: clamp(28px, 5vw, 46px) clamp(22px, 5vw, 40px);
+      text-align: center;
+      box-shadow: 0 30px 80px rgba(36, 66, 92, 0.3);
+      transform: scale(0.88) translateY(20px);
+      transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+      position: relative;
+    }
+
+    .modal-backdrop.open .modal-card {
+      transform: scale(1) translateY(0);
+    }
+
+    .modal-title {
+      font-family: var(--font-serif);
+      font-size: clamp(1.6rem, 3.6vw, 2.2rem);
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 18px;
+      line-height: 1.25;
+    }
+
+    .modal-card p {
+      font-size: 1.02rem;
+      color: var(--text-main);
+      margin-bottom: 14px;
+      line-height: 1.75;
+    }
+
+    .modal-sign {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 1.3rem;
+      font-weight: 600;
+      color: var(--navy);
+      margin-top: 16px;
+      margin-bottom: 26px;
+    }
+
+    /* Fullscreen Confetti / Hearts / Petals Canvas */
+    #celebration-canvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 2500;
+    }
+
+    /* ==========================================================================
+       14. RESPONSIVE MEDIA QUERIES (TABLET & MOBILE)
+       ========================================================================== */
+    @media (max-width: 900px) {
+      .story-split,
+      .meeting-layout,
+      .garden-workspace {
+        grid-template-columns: 1fr;
+      }
+
+      .meeting-layout .polaroid-card {
+        order: -1;
+      }
+
+      .chapter-nav {
+        right: 10px;
+        padding: 10px 6px;
+        gap: 11px;
+      }
+
+      .chapter-dot::before {
+        display: none;
+      }
+    }
+
+    @media (max-width: 600px) {
+      section {
+        padding: 76px 16px;
+      }
+
+      .flower-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+      }
+
+      .bouquet-canvas-box {
+        height: 310px;
+      }
+
+      .floating-controls {
+        bottom: 14px;
+        right: 14px;
+      }
+
+      .music-btn {
+        padding: 10px 14px;
+        font-size: 0.8rem;
+      }
+
+      .decision-arena {
+        min-height: 190px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Top Reading Progress Bar -->
+  <div class="scroll-progress-track" aria-hidden="true">
+    <div class="scroll-progress-bar" id="scroll-progress-bar"></div>
+  </div>
+
+  <!-- Side Chapter Navigation Indicator -->
+  <nav class="chapter-nav" aria-label="Story Chapters">
+    <a href="#section-1" class="chapter-dot active" data-target="section-1" data-label="01. Begins"></a>
+    <a href="#section-2" class="chapter-dot" data-target="section-2" data-label="02. First Message"></a>
+    <a href="#section-3" class="chapter-dot" data-target="section-3" data-label="03. First Meeting"></a>
+    <a href="#section-4" class="chapter-dot" data-target="section-4" data-label="04. Little Garden"></a>
+    <a href="#section-5" class="chapter-dot" data-target="section-5" data-label="05. Heart's Letter"></a>
+    <a href="#section-6" class="chapter-dot" data-target="section-6" data-label="06. The Question"></a>
+  </nav>
+
+  <!-- Ambient Floating Hearts, Petals & Stars Layer -->
+  <div class="ambient-layer" id="ambient-layer" aria-hidden="true"></div>
+
+  <!-- Custom Heart Cursor (Desktop Only) -->
+  <div class="custom-cursor" id="custom-cursor" aria-hidden="true">
+    <svg viewBox="0 0 24 24" fill="#355C7D" width="20" height="20">
+      <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+    </svg>
+  </div>
+
+  <!-- Background Audio Element (Requires user click to play) -->
+  <audio id="bg-music" src="music/background.mp3" loop preload="none"></audio>
+
+  <!-- Toast Helper for Audio -->
+  <div class="toast-note" id="toast-note" role="status" aria-live="polite"></div>
+
+  <!-- Floating Music & Back-To-Top Controls -->
+  <div class="floating-controls">
+    <button type="button" class="music-btn" id="music-toggle" aria-label="Toggle Background Music">
+      <span class="equalizer" aria-hidden="true">
+        <span></span>
+        <span></span>
+        <span></span>
+      </span>
+      <span id="music-label">Play Music</span>
+    </button>
+
+    <button type="button" class="back-to-top" id="back-to-top" aria-label="Back to Top" title="Back to Top">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M18 15l-6-6-6 6" />
+      </svg>
+    </button>
+  </div>
+
+  <!-- ========================================================================
+       SECTION 1 — OUR STORY BEGINS
+       ======================================================================== -->
+  <section id="section-1">
+    <div class="glass-card hero-card">
+      <div class="chapter-badge hero-fade-1">Chapter 01</div>
+      <p class="hero-script hero-fade-1">Halo Cantikkk</p>
+      <h1 class="hero-title hero-fade-2">Amelia Khaerunnisa!</h1>
+      <p class="hero-line-1 hero-fade-3">Aku ada sesuatu buat kamu</p>
+      <p class="hero-line-2 hero-fade-3">Dari hati aku</p>
+      <div class="hero-fade-4">
+        <button type="button" class="btn-primary" id="open-story-btn">
+          <span>Mulai</span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 5v14M5 12l7 7 7-7" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       SECTION 2 — THE FIRST MESSAGE
+       ======================================================================== -->
+  <section id="section-2">
+    <div class="container">
+      <div class="story-split">
+        <!-- Scrapbook Photo Frame -->
+        <div class="scrapbook-wrapper reveal">
+          <div class="washi-tape" aria-hidden="true"></div>
+          <span class="scrapbook-date-tag">First DM ✨</span>
+          <div class="photo-frame" id="frame-first-dm">
+            <img
+              src="images/first-dm.jpg"
+              alt="Screenshot DM pertama kepada Amelia Khaerunnisa"
+              onerror="this.parentElement.classList.add('is-missing')"
+            />
+            <div class="photo-placeholder">
+              <div class="placeholder-icon">💬💙</div>
+              <div class="placeholder-title">Our First Message</div>
+              <span class="placeholder-path">images/first-dm.jpg</span>
+            </div>
+          </div>
+          <div class="scrapbook-sticker-heart" aria-hidden="true">💙</div>
+          <p class="scrapbook-caption">Inget ga wkwk</p>
+        </div>
+
+        <!-- Narrative Content -->
+        <div class="glass-card narrative-box reveal reveal-delay-1">
+          <div class="chapter-badge">Chapter 02</div>
+          <h2 class="section-title">The First Message</h2>
+          <p class="narrative-lead">"chat apa ya supaya difollback"</p>
+          <p>Sebenernya dari telegram tapi kita mulai dari sini aja ya kak</p>
+          <p>
+            sebelum aku benar-benar mengenalmu, hanya bisa stalking, kagum dengan kegiatan kamu yang aktif mengalahkan sibuknya wapres kala itu. Aku DM kamu di ig, terus kita chat, kemudian aku meminta nomor whatsapp kamu, satu hari satu nomor, aku masih ingat bagaimana senangnya aku di kasih 0 dan 8 dan seterusnya sampai lengkap hehe
+          </p>
+          <p>Mengenal kamu adalah ketidaksengajaan yang sangat aku syukuri</p>
+          <blockquote class="narrative-quote">
+            "Sometimes, the smallest beginnings lead to the most beautiful stories."
+          </blockquote>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       SECTION 3 — THE FIRST MEETING
+       ======================================================================== -->
+  <section id="section-3">
+    <div class="container">
+      <div class="meeting-layout">
+        <!-- Narrative Content -->
+        <div class="glass-card narrative-box reveal">
+          <div class="chapter-badge">Chapter 03</div>
+          <h2 class="section-title">The First Meet</h2>
+          <p class="narrative-lead"></p>
+          <p>
+            Setelah chattan berbulan bulan yeee, beberapa kali vidio call juga, ketemu juga hehe
+          </p>
+          <p>
+           
+          </p>
+          <p>
+            Dalam pertemuan ini, rasa kagum itu perlahan berubah menjadi rasa sayang.
+          </p>
+          <p>
+            Bagaimana kamu mendengarkan yapping-ku. Aku benar benar menyukai cara kamu melihat dengan mata indahmu. Mata yang begitu dalam, ingin aku selami dan mengetahui seluruh hal tentang dirimu
+          </p>
+          <blockquote class="narrative-quote">
+            "Ketika aku menatap matamu, aku melihat dunia. Kemudian ketika kamu menatapku, duniaku bercerita"
+          </blockquote>
+        </div>
+
+        <!-- Prominent Polaroid Photo Frame -->
+        <div class="polaroid-card reveal reveal-delay-1">
+          <div class="polaroid-pin" aria-hidden="true"></div>
+          <div class="photo-frame polaroid-photo-frame" id="frame-first-meeting">
+            <img
+              src="images/first-meeting.jpg"
+              alt="Foto pertemuan pertama dengan Amelia Khaerunnisa"
+              onerror="this.parentElement.classList.add('is-missing')"
+            />
+            <div class="photo-placeholder">
+              <div class="placeholder-icon">📸✨</div>
+              <div class="placeholder-title">Our First Meeting</div>
+              <span class="placeholder-path">images/first-meeting.jpg</span>
+            </div>
+          </div>
+          <div class="polaroid-footer">
+            <span class="polaroid-caption">Langsung Fotobox hehe</span>
+            <span class="polaroid-tag">Core Memory💙</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       SECTION 4 — A LITTLE GARDEN FOR YOU (INTERACTIVE BOUQUET BUILDER)
+       ======================================================================== -->
+  <section id="section-4">
+    <div class="container">
+      <div class="garden-header reveal">
+        <div class="chapter-badge">Chapter 04</div>
+        <h2 class="section-title">Buket Bunga buat Amel</h2>
+        <p class="section-subtitle">
+          Bunganya online dulu ya. Supaya aman dibawa ke rumah kamu. Pilih yang kamu sukai ya amel.
+        </p>
+      </div>
+
+      <div class="garden-workspace">
+        <!-- Left: Flower Selection Grid -->
+        <div class="glass-card flower-picker-panel reveal">
+          <div class="picker-instruction">
+            <span>Pilih bunga favoritmu (klik untuk merangkai):</span>
+            <span class="flower-count-pill" id="flower-counter">0 Bunga Dipilih</span>
+          </div>
+
+          <div class="flower-grid" id="flower-grid">
+            <!-- Flower cards injected cleanly via JavaScript -->
+          </div>
+        </div>
+
+        <!-- Right: Visual Bouquet Arrangement Stage -->
+        <div class="glass-card bouquet-stage-panel reveal reveal-delay-1">
+          <div class="bouquet-canvas-box" id="bouquet-canvas-box">
+            <div class="bouquet-empty-hint" id="bouquet-empty-hint">
+              <p>Klik bunga di samping untuk mulai merangkai buket spesialmu 🌸</p>
+            </div>
+
+            <!-- Layered SVG Bouquet Illustration -->
+            <svg id="bouquet-svg" viewBox="0 0 360 400" xmlns="http://www.w3.org/2000/svg" aria-label="Rangkaian Buket Bunga">
+              <defs>
+                <linearGradient id="wrapBackGrad" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#DCEEFF" />
+                  <stop offset="100%" stop-color="#B8DCFE" />
+                </linearGradient>
+                <linearGradient id="wrapFrontLeft" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.95" />
+                  <stop offset="100%" stop-color="#D8ECFF" stop-opacity="0.92" />
+                </linearGradient>
+                <linearGradient id="wrapFrontRight" x1="1" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#F7FBFF" stop-opacity="0.95" />
+                  <stop offset="100%" stop-color="#CBE5FF" stop-opacity="0.92" />
+                </linearGradient>
+                <filter id="softDrop" x="-15%" y="-15%" width="130%" height="130%">
+                  <feDropShadow dx="0" dy="6" stdDeviation="5" flood-color="#355C7D" flood-opacity="0.16" />
+                </filter>
+              </defs>
+
+              <!-- Layer 1: Back Bouquet Wrapping Paper -->
+              <g id="bouquet-back-wrap" filter="url(#softDrop)">
+                <polygon points="180,35 65,175 180,340 295,175" fill="url(#wrapBackGrad)" stroke="#A2D2FF" stroke-width="1.5" />
+                <polygon points="180,55 85,180 180,335 275,180" fill="#F8FCFF" opacity="0.75" />
+              </g>
+
+              <!-- Layer 2: Dynamic Flower Stems -->
+              <g id="bouquet-stems-layer"></g>
+
+              <!-- Layer 3: Dynamic Flower Blooms -->
+              <g id="bouquet-blooms-layer"></g>
+
+              <!-- Layer 4: Front Bouquet Paper Folds & Satin Ribbon -->
+              <g id="bouquet-front-wrap" filter="url(#softDrop)">
+                <!-- Left Wrap Flap -->
+                <path d="M90,205 L182,285 L155,375 L112,285 Z" fill="url(#wrapFrontLeft)" stroke="#BDE0FE" stroke-width="1.2" />
+                <!-- Right Wrap Flap -->
+                <path d="M270,205 L178,285 L205,375 L248,285 Z" fill="url(#wrapFrontRight)" stroke="#BDE0FE" stroke-width="1.2" />
+                <!-- Center Cone Base -->
+                <polygon points="145,275 215,275 180,382" fill="#EAF6FF" stroke="#A2D2FF" stroke-width="1.2" />
+
+                <!-- Satin Ribbon Bow -->
+                <g transform="translate(180, 286)">
+                  <!-- Ribbon Tails -->
+                  <path d="M-4,4 Q-22,28 -34,48 L-22,46 Q-10,26 0,8 Z" fill="#355C7D" />
+                  <path d="M4,4 Q22,28 34,48 L22,46 Q10,26 0,8 Z" fill="#4A7BA6" />
+                  <!-- Left Bow Loop -->
+                  <path d="M-3,0 C-26,-18 -42,-4 -30,12 C-20,22 -6,8 -3,2 Z" fill="#355C7D" />
+                  <!-- Right Bow Loop -->
+                  <path d="M3,0 C26,-18 42,-4 30,12 C20,22 6,8 3,2 Z" fill="#4A7BA6" />
+                  <!-- Center Knot -->
+                  <rect x="-7" y="-6" width="14" height="13" rx="5" fill="#24425C" />
+                </g>
+              </g>
+            </svg>
+          </div>
+
+          <!-- Bouquet Action Buttons -->
+          <div class="bouquet-controls">
+            <button type="button" class="btn-secondary" id="undo-flower-btn" disabled>
+              ↩ Hapus Terakhir
+            </button>
+            <button type="button" class="btn-secondary" id="reset-bouquet-btn" disabled>
+              ↻ Ulangi Rangkaian
+            </button>
+          </div>
+
+          <button type="button" class="btn-primary btn-bouquet-finish" id="finish-bouquet-btn">
+            💐 This is My Bouquet
+          </button>
+        </div>
+      </div>
+
+      <!-- Dedication Message Revealed When "This is My Bouquet" is Clicked -->
+      <div class="bouquet-message-card" id="bouquet-message-card">
+        <h3>Bunga Cantik untuk Princes Cantik</h3>
+        <p>
+          Kamu harus percaya, jika seluruh bunga di dunia ini aku berikan ke kamu. Mereka semua akan layu. Hanya kamu yang bisa mekar dengan sempurna.
+        </p>
+        <p class="bouquet-closing-quote">
+          "Just like these flowers, I hope we can grow something beautiful together."
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       SECTION 5 — WHAT MY HEART WANTS TO SAY (LOVE LETTER)
+       ======================================================================== -->
+  <section id="section-5">
+    <div class="container letter-container">
+      <div style="text-align: center; margin-bottom: 28px;" class="reveal">
+        <div class="chapter-badge">Chapter 05</div>
+        <h2 class="section-title">Surat buat Amel</h2>
+      </div>
+
+      <!-- Interactive Sealed Envelope -->
+      <div class="envelope-box reveal" id="envelope-box">
+        <p style="font-family: var(--font-serif); font-size: 1.45rem; color: var(--navy); font-weight: 600;">
+          Dibaca dalam hati aja ya, jangan pake mic.
+        </p>
+        <button type="button" class="wax-seal-btn" id="open-letter-btn" aria-label="Buka Surat Cinta">
+          💌
+        </button>
+        <p style="font-size: 0.92rem; color: var(--text-muted); font-weight: 600;">
+          Klik segel surat di atas untuk membukanya
+        </p>
+      </div>
+
+      <!-- Unfolded Stationery Paper -->
+      <article class="letter-paper" id="letter-paper">
+        <div class="letter-header-decor">
+          <span class="letter-title">Untuk perempuan bermata indah</span>
+          <span style="font-size: 1.4rem;">💙</span>
+        </div>
+
+        <p class="letter-salutation">Amelia Khaerunnisa,</p>
+
+        <div class="letter-body">
+          <p>
+            Aku tidak tahu bagaimana cara terbaik untuk mengungkapkan semua ini, tetapi aku ingin mencoba menyampaikannya dengan jujur.
+          </p>
+          <p>
+            Seiring berjalannya waktu, aku semakin menyadari bahwa kehadiranmu menjadi sesuatu yang istimewa bagiku.
+          </p>
+          <p>
+            Aku senang bisa mengenalmu, mendengar ceritamu, mengetahui hal-hal kecil tentangmu, dikasih pap cantik kamu, diceritakan tentang keseharian kamu.
+          </p>
+          <p>
+            Aku tidak ingin hanya menjadi seseorang yang datang untuk sementara. Aku juga gamau jadi cowo bingung. Aku ingin menjadi seseorang yang bisa kamu percaya, tempat kamu bercerita, berbagi kebahagiaan, dan saling menguatkan ketika keadaan tidak bisa hanya mengandalkan diri sendiri.
+          </p>
+          <p>
+            Aku tau masih banyak hal yang masih belum aku ketahui dan pahami tentang kamu.
+          </p>
+          <p>
+            Namun, jika kamu bersedia, aku ingin mengenalmu dengan status yang lebih jelas. Bukan HTS atau Just Friend awkwkw.
+          </p>
+          <p>
+            Aku sadar aku belum sempurna sesuai yang kamu inginkan, tetapi aku ingin selalu berusaha menjadi seseorang yang menghargaimu, mendengarkanmu, menjagamu, melindungimu, dan membuatmu merasa dicintai. Sepanjang waktu.
+          </p>
+          <p class="letter-closing-highlight">
+            Aku ingin kita bersama-sama berpetualang menjadi pasangan yang luar biasa.
+          </p>
+        </div>
+
+        <div class="letter-signature">
+          <p>With all my sincerity,</p>
+          <div class="sign-name">Someone who loved you. YB.</div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       SECTION 6 — THE BIG QUESTION (CLIMAX)
+       ======================================================================== -->
+  <section id="section-6">
+    <div class="climax-card reveal">
+      <div class="chapter-badge">Chapter 06</div>
+
+      <!-- Beating Heart with Sparkles -->
+      <div class="beating-heart-wrap" aria-hidden="true">
+        <span class="sparkle s1">✦</span>
+        <span class="sparkle s2">✧</span>
+        <span class="sparkle s3">✧</span>
+        <span class="sparkle s4">✦</span>
+        <svg class="beating-heart" viewBox="0 0 24 24" fill="url(#heartGrad)">
+          <defs>
+            <linearGradient id="heartGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#A2D2FF" />
+              <stop offset="100%" stop-color="#355C7D" />
+            </linearGradient>
+          </defs>
+          <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+        </svg>
+      </div>
+
+      <!-- Title framed with small flowers -->
+      <div class="climax-title-row">
+        <span aria-hidden="true" style="font-size: 1.5rem;">🌸</span>
+        <h2 class="climax-name">Amelia Khaerunnisa...</h2>
+        <span aria-hidden="true" style="font-size: 1.5rem;">🌸</span>
+      </div>
+
+      <h3 class="climax-question">Would you like to be my girlfriend?</h3>
+
+      <p class="climax-sub">
+        Maukah kamu membiarkanku menjadi bagian dari ceritamu, sama seperti aku berharap bisa menjadi bagian dari ceritamu?
+      </p>
+      <p class="climax-sub">
+      Mari kita mulai petualangan baru bersama. Mari kita ciptakan kenangan, berbagi kebahagiaan, tumbuh bersama, dan membuat cerita indah kita.
+      </p>
+
+      <!-- Playful Message when NO is attempted -->
+      <p class="playful-hint" id="playful-hint" aria-live="polite"></p>
+
+      <!-- Interactive Decision Arena -->
+      <div class="decision-arena" id="decision-arena">
+        <button type="button" class="btn-yes" id="yes-btn">YES, I DO!</button>
+        <button type="button" class="btn-no" id="no-btn">NO</button>
+      </div>
+
+      <!-- Final Permanent Message after closing modal -->
+      <div class="forever-banner" id="forever-banner">
+        <p>One story, two hearts, endless adventures. 💙</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       ROMANTIC YES CELEBRATION MODAL
+       ======================================================================== -->
+  <div class="modal-backdrop" id="yes-modal" role="dialog" aria-modal="true" aria-labelledby="yes-modal-title">
+    <div class="modal-card">
+      <div style="font-size: 2.6rem; margin-bottom: 10px;">💐💙✨</div>
+      <h2 class="modal-title" id="yes-modal-title">
+        YEY ALHAMDULILLAHHH
+      </h2>
+      <p>
+        Terima kasih ya sayang, sudah boleh dan resmi nih manggil sayangnya, kiw kiw.
+      </p>
+      <p>
+        Aku berjanji akan berusaha membahagiakanmu, menjagamu, melindungimu, menghargaimu, dan selalu berusaha menjadi tempat yang nyaman untukmu.
+      </p>
+      <p>
+        Sampai Selamanya
+      </p>
+      <p>
+        Ini awal perjalanan dan petualangan kita, jika ada rintangan, halangan, badai, petir, hujan. Kita lewati bersama ya sayang.
+      </p>
+      <p class="modal-sign">With love, always. 💙</p>
+
+      <button type="button" class="btn-primary" id="close-modal-btn">
+        ASEKKKK JADIAN
+      </button>
+    </div>
+  </div>
+
+  <!-- Fullscreen Celebration Canvas (Confetti, Hearts & Petals) -->
+  <canvas id="celebration-canvas" aria-hidden="true"></canvas>
+
+  <!-- ========================================================================
+       VANILLA JAVASCRIPT — ALL INTERACTIONS & ANIMATIONS
+       ======================================================================== -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      /* ----------------------------------------------------------------------
+         1. SMOOTH SCROLL NAVIGATION & PROGRESS INDICATOR
+         ---------------------------------------------------------------------- */
+      const openStoryBtn = document.getElementById('open-story-btn');
+      const backToTopBtn = document.getElementById('back-to-top');
+      const progressBar = document.getElementById('scroll-progress-bar');
+      const chapterDots = document.querySelectorAll('.chapter-dot');
+      const sections = document.querySelectorAll('section');
+
+      openStoryBtn.addEventListener('click', () => {
+        document.getElementById('section-2').scrollIntoView({ behavior: 'smooth' });
+      });
+
+      backToTopBtn.addEventListener('click', () => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+
+      window.addEventListener('scroll', () => {
+        const scrollTop = window.scrollY;
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const progress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+        progressBar.style.width = `${Math.min(100, Math.max(0, progress))}%`;
+
+        if (scrollTop > 350) {
+          backToTopBtn.classList.add('visible');
+        } else {
+          backToTopBtn.classList.remove('visible');
+        }
+      }, { passive: true });
+
+      // Highlight active chapter dot on scroll
+      const sectionObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            const id = entry.target.getAttribute('id');
+            chapterDots.forEach((dot) => {
+              dot.classList.toggle('active', dot.dataset.target === id);
+            });
+          }
+        });
+      }, { threshold: 0.45 });
+
+      sections.forEach((sec) => sectionObserver.observe(sec));
+
+      /* ----------------------------------------------------------------------
+         2. SCROLL REVEAL ANIMATIONS (INTERSECTION OBSERVER)
+         ---------------------------------------------------------------------- */
+      const revealElements = document.querySelectorAll('.reveal');
+      const revealObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.16 });
+
+      revealElements.forEach((el) => revealObserver.observe(el));
+
+      /* ----------------------------------------------------------------------
+         3. AMBIENT FLOATING HEARTS, PETALS & STARS
+         ---------------------------------------------------------------------- */
+      const ambientLayer = document.getElementById('ambient-layer');
+      const ambientSymbols = ['💙', '🤍', '🌸', '✦', '❀'];
+
+      function createAmbientParticle() {
+        const el = document.createElement('span');
+        el.className = 'ambient-particle';
+        el.textContent = ambientSymbols[Math.floor(Math.random() * ambientSymbols.length)];
+
+        const leftPos = Math.random() * 100;
+        const duration = 12 + Math.random() * 12;
+        const size = 12 + Math.random() * 12;
+
+        el.style.left = `${leftPos}%`;
+        el.style.fontSize = `${size}px`;
+        el.style.animationDuration = `${duration}s`;
+        el.style.animationDelay = `${Math.random() * 5}s`;
+
+        ambientLayer.appendChild(el);
+
+        setTimeout(() => {
+          el.remove();
+        }, (duration + 5) * 1000);
+      }
+
+      // Initial gentle batch + periodic spawn
+      for (let i = 0; i < 14; i++) {
+        createAmbientParticle();
+      }
+      setInterval(createAmbientParticle, 1800);
+
+      /* ----------------------------------------------------------------------
+         4. DESKTOP CUSTOM HEART CURSOR
+         ---------------------------------------------------------------------- */
+      const customCursor = document.getElementById('custom-cursor');
+      const isFinePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+      if (isFinePointer && customCursor) {
+        document.addEventListener('mousemove', (e) => {
+          customCursor.classList.add('active');
+          customCursor.style.left = `${e.clientX}px`;
+          customCursor.style.top = `${e.clientY}px`;
+        }, { passive: true });
+
+        document.addEventListener('mouseleave', () => {
+          customCursor.classList.remove('active');
+        });
+
+        document.querySelectorAll('button, a, .flower-card').forEach((interactiveEl) => {
+          interactiveEl.addEventListener('mouseenter', () => customCursor.classList.add('hovering'));
+          interactiveEl.addEventListener('mouseleave', () => customCursor.classList.remove('hovering'));
+        });
+      }
+
+      /* ----------------------------------------------------------------------
+         5. BACKGROUND MUSIC PLAYER (USER INTERACTION TRIGGERED)
+         ---------------------------------------------------------------------- */
+      const bgMusic = document.getElementById('bg-music');
+      const musicToggle = document.getElementById('music-toggle');
+      const musicLabel = document.getElementById('music-label');
+      const toastNote = document.getElementById('toast-note');
+      let isPlaying = false;
+      let toastTimer = null;
+
+      function showToast(msg) {
+        toastNote.textContent = msg;
+        toastNote.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toastNote.classList.remove('show');
+        }, 3600);
+      }
+
+      musicToggle.addEventListener('click', async () => {
+        if (!isPlaying) {
+          try {
+            await bgMusic.play();
+            isPlaying = true;
+            musicToggle.classList.add('playing');
+            musicLabel.textContent = 'Pause Music';
+          } catch (err) {
+            showToast('Letakkan file lagu di music/background.mp3 untuk memutar musik 🎵');
+          }
+        } else {
+          bgMusic.pause();
+          isPlaying = false;
+          musicToggle.classList.remove('playing');
+          musicLabel.textContent = 'Play Music';
+        }
+      });
+
+      /* ----------------------------------------------------------------------
+         6. SECTION 4 — INTERACTIVE BOUQUET BUILDER ("A LITTLE GARDEN")
+         ---------------------------------------------------------------------- */
+      const FLOWERS = [
+        {
+          id: 'pink-rose',
+          name: 'Mawar Merah Muda',
+          meaning: 'Admiration & Grace',
+          svgHead: `
+            <g>
+              <circle cx="0" cy="0" r="21" fill="#FFB5C8" />
+              <path d="M-16,-6 C-18,-20 4,-24 14,-12 C22,-2 14,18 -2,18 C-16,18 -20,4 -16,-6 Z" fill="#FF8FAB" />
+              <path d="M-10,-4 C-10,-14 6,-15 10,-6 C14,3 6,12 -3,11 C-11,10 -12,2 -10,-4 Z" fill="#FB6F92" />
+              <path d="M-4,-2 C-4,-7 4,-7 5,-2 C6,3 1,6 -3,4 C-5,3 -5,0 -4,-2 Z" fill="#FFE5EC" />
+            </g>
+          `
+        },
+        {
+          id: 'white-tulip',
+          name: 'Tulip Putih',
+          meaning: 'Pure Sincerity',
+          svgHead: `
+            <g>
+              <path d="M-14,6 C-16,-10 -8,-22 0,-24 C8,-22 16,-10 14,6 C14,15 7,20 0,20 C-7,20 -14,15 -14,6 Z" fill="#FFFFFF" stroke="#B8DCFE" stroke-width="1.3" />
+              <path d="M-14,4 C-14,-8 -6,-18 -2,-20 C-1,-10 -3,8 -5,19 C-11,17 -14,11 -14,4 Z" fill="#EAF6FF" />
+              <path d="M14,4 C14,-8 6,-18 2,-20 C1,-10 3,8 5,19 C11,17 14,11 14,4 Z" fill="#F2F9FF" />
+              <path d="M-6,18 Q0,24 6,18 L3,23 L-3,23 Z" fill="#6A994E" />
+            </g>
+          `
+        },
+        {
+          id: 'white-daisy',
+          name: 'Daisy Putih',
+          meaning: 'Sweet Innocence',
+          svgHead: `
+            <g>
+              <g fill="#FFFFFF" stroke="#CBE5FF" stroke-width="1">
+                <ellipse cx="0" cy="-14" rx="4.2" ry="9" />
+                <ellipse cx="0" cy="14" rx="4.2" ry="9" />
+                <ellipse cx="-14" cy="0" rx="9" ry="4.2" />
+                <ellipse cx="14" cy="0" rx="9" ry="4.2" />
+                <ellipse cx="-10" cy="-10" rx="4.2" ry="9" transform="rotate(-45 -10 -10)" />
+                <ellipse cx="10" cy="10" rx="4.2" ry="9" transform="rotate(-45 10 10)" />
+                <ellipse cx="10" cy="-10" rx="4.2" ry="9" transform="rotate(45 10 -10)" />
+                <ellipse cx="-10" cy="10" rx="4.2" ry="9" transform="rotate(45 -10 10)" />
+              </g>
+              <circle cx="0" cy="0" r="7.5" fill="#FFD166" />
+              <circle cx="-2" cy="-2" r="2.2" fill="#F4A261" />
+            </g>
+          `
+        },
+        {
+          id: 'babys-breath',
+          name: "Baby's Breath",
+          meaning: 'Everlasting Affection',
+          svgHead: `
+            <g>
+              <path d="M0,18 L0,-6 M0,6 L-12,-8 M0,4 L12,-10 M-6,-1 L-14,3 M6,-2 L14,2" stroke="#74A857" stroke-width="1.6" fill="none" stroke-linecap="round" />
+              <circle cx="0" cy="-10" r="4.5" fill="#FFFFFF" stroke="#A2D2FF" stroke-width="1.1" />
+              <circle cx="-12" cy="-10" r="4.2" fill="#FFFFFF" stroke="#A2D2FF" stroke-width="1.1" />
+              <circle cx="12" cy="-12" r="4.4" fill="#FFFFFF" stroke="#A2D2FF" stroke-width="1.1" />
+              <circle cx="-15" cy="3" r="3.8" fill="#F4FAFF" stroke="#A2D2FF" stroke-width="1.1" />
+              <circle cx="15" cy="2" r="3.8" fill="#F4FAFF" stroke="#A2D2FF" stroke-width="1.1" />
+              <circle cx="-5" cy="-17" r="3.5" fill="#FFFFFF" stroke="#A2D2FF" stroke-width="1" />
+              <circle cx="6" cy="-18" r="3.5" fill="#FFFFFF" stroke="#A2D2FF" stroke-width="1" />
+            </g>
+          `
+        },
+        {
+          id: 'sunflower',
+          name: 'Bunga Matahari',
+          meaning: 'Warmth & Happiness',
+          svgHead: `
+            <g>
+              <g fill="#FFC300" stroke="#F4A261" stroke-width="0.7">
+                <ellipse cx="0" cy="-16" rx="4" ry="8.5" />
+                <ellipse cx="0" cy="16" rx="4" ry="8.5" />
+                <ellipse cx="-16" cy="0" rx="8.5" ry="4" />
+                <ellipse cx="16" cy="0" rx="8.5" ry="4" />
+                <ellipse cx="-11.5" cy="-11.5" rx="4" ry="8.5" transform="rotate(-45 -11.5 -11.5)" />
+                <ellipse cx="11.5" cy="11.5" rx="4" ry="8.5" transform="rotate(-45 11.5 11.5)" />
+                <ellipse cx="11.5" cy="-11.5" rx="4" ry="8.5" transform="rotate(45 11.5 -11.5)" />
+                <ellipse cx="-11.5" cy="11.5" rx="4" ry="8.5" transform="rotate(45 -11.5 11.5)" />
+              </g>
+              <circle cx="0" cy="0" r="10" fill="#5C3D2E" />
+              <circle cx="0" cy="0" r="6.5" fill="#3E2723" stroke="#8D6E63" stroke-width="1.2" stroke-dasharray="2 2" />
+            </g>
+          `
+        },
+        {
+          id: 'lavender',
+          name: 'Lavender',
+          meaning: 'Calm & Devotion',
+          svgHead: `
+            <g>
+              <line x1="0" y1="20" x2="0" y2="-18" stroke="#6A994E" stroke-width="2" stroke-linecap="round" />
+              <ellipse cx="-5" cy="6" rx="4.2" ry="2.8" transform="rotate(-25 -5 6)" fill="#9381FF" />
+              <ellipse cx="5" cy="6" rx="4.2" ry="2.8" transform="rotate(25 5 6)" fill="#B8B8FF" />
+              <ellipse cx="-5" cy="-1" rx="4.2" ry="2.8" transform="rotate(-25 -5 -1)" fill="#7B68EE" />
+              <ellipse cx="5" cy="-1" rx="4.2" ry="2.8" transform="rotate(25 5 -1)" fill="#9381FF" />
+              <ellipse cx="-4.5" cy="-8" rx="3.8" ry="2.5" transform="rotate(-25 -4.5 -8)" fill="#B8B8FF" />
+              <ellipse cx="4.5" cy="-8" rx="3.8" ry="2.5" transform="rotate(25 4.5 -8)" fill="#7B68EE" />
+              <ellipse cx="0" cy="-16" rx="3.5" ry="4.5" fill="#9381FF" />
+            </g>
+          `
+        },
+        {
+          id: 'blue-rose',
+          name: 'Mawar Biru',
+          meaning: 'One in a Million 💙',
+          svgHead: `
+            <g>
+              <circle cx="0" cy="0" r="21" fill="#BDE0FE" />
+              <path d="M-16,-6 C-18,-20 4,-24 14,-12 C22,-2 14,18 -2,18 C-16,18 -20,4 -16,-6 Z" fill="#7CC0FF" />
+              <path d="M-10,-4 C-10,-14 6,-15 10,-6 C14,3 6,12 -3,11 C-11,10 -12,2 -10,-4 Z" fill="#355C7D" />
+              <path d="M-4,-2 C-4,-7 4,-7 5,-2 C6,3 1,6 -3,4 C-5,3 -5,0 -4,-2 Z" fill="#EAF6FF" />
+            </g>
+          `
+        }
+      ];
+
+      // Curated organic dome slots for natural bouquet arrangement
+      const BOUQUET_SLOTS = [
+        { x: 180, y: 158, rot: 0, scale: 1.08 },
+        { x: 145, y: 168, rot: -16, scale: 1.02 },
+        { x: 215, y: 168, rot: 16, scale: 1.02 },
+        { x: 180, y: 125, rot: 4, scale: 0.98 },
+        { x: 122, y: 192, rot: -26, scale: 0.96 },
+        { x: 238, y: 192, rot: 26, scale: 0.96 },
+        { x: 156, y: 198, rot: -10, scale: 1.05 },
+        { x: 204, y: 198, rot: 10, scale: 1.05 },
+        { x: 142, y: 136, rot: -18, scale: 0.94 },
+        { x: 218, y: 136, rot: 18, scale: 0.94 },
+        { x: 180, y: 216, rot: -3, scale: 1.06 },
+        { x: 112, y: 162, rot: -30, scale: 0.9 },
+        { x: 248, y: 162, rot: 30, scale: 0.9 },
+        { x: 162, y: 106, rot: -9, scale: 0.88 },
+        { x: 198, y: 106, rot: 9, scale: 0.88 },
+        { x: 135, y: 218, rot: -20, scale: 0.95 },
+        { x: 225, y: 218, rot: 20, scale: 0.95 },
+        { x: 180, y: 182, rot: 7, scale: 1.02 }
+      ];
+
+      const flowerGrid = document.getElementById('flower-grid');
+      const stemsLayer = document.getElementById('bouquet-stems-layer');
+      const bloomsLayer = document.getElementById('bouquet-blooms-layer');
+      const flowerCounter = document.getElementById('flower-counter');
+      const emptyHint = document.getElementById('bouquet-empty-hint');
+      const undoBtn = document.getElementById('undo-flower-btn');
+      const resetBtn = document.getElementById('reset-bouquet-btn');
+      const finishBouquetBtn = document.getElementById('finish-bouquet-btn');
+      const bouquetCanvasBox = document.getElementById('bouquet-canvas-box');
+      const bouquetMessageCard = document.getElementById('bouquet-message-card');
+
+      let selectedBouquet = [];
+
+      // Render Flower Selection Cards
+      FLOWERS.forEach((flower) => {
+        const card = document.createElement('button');
+        card.type = 'button';
+        card.className = 'flower-card';
+        card.setAttribute('aria-label', `Tambah ${flower.name}`);
+        card.innerHTML = `
+          <svg class="flower-card-icon" viewBox="-26 -26 52 52" xmlns="http://www.w3.org/2000/svg">
+            ${flower.svgHead}
+          </svg>
+          <span class="flower-card-name">${flower.name}</span>
+          <span class="flower-card-meaning">${flower.meaning}</span>
+          <span class="flower-add-badge">+ Tambah</span>
+        `;
+
+        card.addEventListener('click', () => addFlowerToBouquet(flower));
+        flowerGrid.appendChild(card);
+      });
+
+      function addFlowerToBouquet(flower) {
+        if (selectedBouquet.length >= BOUQUET_SLOTS.length) {
+          showToast('Buketmu sudah penuh dan cantik sekali! 💐');
+          return;
+        }
+
+        const slotIndex = selectedBouquet.length;
+        const baseSlot = BOUQUET_SLOTS[slotIndex];
+
+        // Subtle organic jitter so every bouquet feels hand-arranged
+        const jitterX = (Math.random() - 0.5) * 8;
+        const jitterY = (Math.random() - 0.5) * 8;
+        const jitterRot = (Math.random() - 0.5) * 10;
+        const jitterScale = 0.95 + Math.random() * 0.12;
+
+        selectedBouquet.push({
+          flower,
+          x: baseSlot.x + jitterX,
+          y: baseSlot.y + jitterY,
+          rot: baseSlot.rot + jitterRot,
+          scale: baseSlot.scale * jitterScale,
+          isNew: true
+        });
+
+        bouquetMessageCard.classList.remove('visible');
+        bouquetCanvasBox.classList.remove('completed');
+        renderBouquet();
+      }
+
+      function renderBouquet() {
+        stemsLayer.innerHTML = '';
+        bloomsLayer.innerHTML = '';
+
+        const count = selectedBouquet.length;
+        flowerCounter.textContent = `${count} Bunga Dipilih`;
+        undoBtn.disabled = count === 0;
+        resetBtn.disabled = count === 0;
+
+        if (count === 0) {
+          emptyHint.classList.remove('hidden');
+          return;
+        } else {
+          emptyHint.classList.add('hidden');
+        }
+
+        // Sort copy by Y coordinate so lower (foreground) flowers naturally overlap higher ones
+        const sortedItems = [...selectedBouquet].sort((a, b) => a.y - b.y);
+
+        sortedItems.forEach((item) => {
+          // 1. Draw green stem converging through ribbon waist (180, 286)
+          const stem = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+          const bottomX = 180 + (180 - item.x) * 0.25;
+          const d = `M ${item.x} ${item.y} Q ${(item.x + 180) / 2} 245 ${bottomX} 355`;
+          stem.setAttribute('d', d);
+          stem.setAttribute('stroke', '#6A994E');
+          stem.setAttribute('stroke-width', '3.5');
+          stem.setAttribute('stroke-linecap', 'round');
+          stem.setAttribute('fill', 'none');
+          stemsLayer.appendChild(stem);
+
+          // 2. Draw flower head group
+          const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+          g.setAttribute('transform', `translate(${item.x}, ${item.y})`);
+
+          const inner = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+          inner.setAttribute('transform', `rotate(${item.rot}) scale(${item.scale})`);
+          if (item.isNew) {
+            inner.classList.add('bloom-enter');
+            item.isNew = false;
+          }
+          inner.innerHTML = item.flower.svgHead;
+
+          g.appendChild(inner);
+          bloomsLayer.appendChild(g);
+        });
+      }
+
+      undoBtn.addEventListener('click', () => {
+        if (selectedBouquet.length > 0) {
+          selectedBouquet.pop();
+          bouquetMessageCard.classList.remove('visible');
+          bouquetCanvasBox.classList.remove('completed');
+          renderBouquet();
+        }
+      });
+
+      resetBtn.addEventListener('click', () => {
+        selectedBouquet = [];
+        bouquetMessageCard.classList.remove('visible');
+        bouquetCanvasBox.classList.remove('completed');
+        renderBouquet();
+      });
+
+      finishBouquetBtn.addEventListener('click', () => {
+        if (selectedBouquet.length === 0) {
+          showToast('Pilih minimal satu bunga terlebih dahulu ya 🌸');
+          return;
+        }
+        bouquetCanvasBox.classList.add('completed');
+        bouquetMessageCard.classList.add('visible');
+        bouquetMessageCard.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      });
+
+      /* ----------------------------------------------------------------------
+         7. SECTION 5 — DIGITAL LOVE LETTER UNLOCK
+         ---------------------------------------------------------------------- */
+      const openLetterBtn = document.getElementById('open-letter-btn');
+      const envelopeBox = document.getElementById('envelope-box');
+      const letterPaper = document.getElementById('letter-paper');
+
+      openLetterBtn.addEventListener('click', () => {
+        envelopeBox.classList.add('opened');
+        letterPaper.classList.add('open-animate');
+      });
+
+      /* ----------------------------------------------------------------------
+         8. SECTION 6 — THE BIG QUESTION (PLAYFUL NO & ROMANTIC YES)
+         ---------------------------------------------------------------------- */
+      const decisionArena = document.getElementById('decision-arena');
+      const yesBtn = document.getElementById('yes-btn');
+      const noBtn = document.getElementById('no-btn');
+      const playfulHint = document.getElementById('playful-hint');
+      const yesModal = document.getElementById('yes-modal');
+      const closeModalBtn = document.getElementById('close-modal-btn');
+      const foreverBanner = document.getElementById('forever-banner');
+
+      const PLAYFUL_MESSAGES = [
+        'Are you sure? 🥺',
+        'Ih salah mencetnya woi',
+        'Please yes please',
+        'AMELLLLL',
+        'No No tolak tolak ya',
+        'Hah dipuncak rinjani jawabnya?',
+        'Anda belum beruntung',
+        'Bercanda kan nolak',
+        'Amel cantikkk baikkkk',
+        'Jangan jadi cewe bingung'
+      ];
+
+      let noAttempts = 0;
+      let yesScale = 1;
+      let isNoFloating = false;
+
+      function moveNoButtonPlayfully() {
+        const arenaRect = decisionArena.getBoundingClientRect();
+        const yesRect = yesBtn.getBoundingClientRect();
+        const noWidth = noBtn.offsetWidth;
+        const noHeight = noBtn.offsetHeight;
+
+        // First click switches NO button to absolute positioning inside arena
+        if (!isNoFloating) {
+          const initialLeft = noBtn.offsetLeft;
+          const initialTop = noBtn.offsetTop;
+          noBtn.style.position = 'absolute';
+          noBtn.style.left = `${initialLeft}px`;
+          noBtn.style.top = `${initialTop}px`;
+          isNoFloating = true;
+          // Force reflow so the initial coordinate registers before transitioning
+          void noBtn.offsetWidth;
+        }
+
+        const padding = 10;
+        const maxX = Math.max(padding, arenaRect.width - noWidth - padding);
+        const maxY = Math.max(padding, arenaRect.height - noHeight - padding);
+
+        const currentLeft = parseFloat(noBtn.style.left) || 0;
+        const currentTop = parseFloat(noBtn.style.top) || 0;
+
+        // Relative bounds of YES button inside decisionArena
+        const yesRelLeft = yesRect.left - arenaRect.left - 18;
+        const yesRelRight = yesRect.right - arenaRect.left + 18;
+        const yesRelTop = yesRect.top - arenaRect.top - 18;
+        const yesRelBottom = yesRect.bottom - arenaRect.top + 18;
+
+        let chosenX = padding;
+        let chosenY = padding;
+
+        for (let attempt = 0; attempt < 45; attempt++) {
+          const candX = padding + Math.random() * (maxX - padding);
+          const candY = padding + Math.random() * (maxY - padding);
+
+          const candRight = candX + noWidth;
+          const candBottom = candY + noHeight;
+
+          // Ensure no overlap with YES button
+          const overlapsYes = !(
+            candRight < yesRelLeft ||
+            candX > yesRelRight ||
+            candBottom < yesRelTop ||
+            candY > yesRelBottom
+          );
+
+          // Ensure noticeable movement from current spot
+          const distance = Math.hypot(candX - currentLeft, candY - currentTop);
+
+          // Ensure candidate stays inside viewport horizontally
+          const viewportLeft = arenaRect.left + candX;
+          const viewportRight = viewportLeft + noWidth;
+          const inViewport = viewportLeft >= 8 && viewportRight <= window.innerWidth - 8;
+
+          if (!overlapsYes && distance > 45 && inViewport) {
+            chosenX = candX;
+            chosenY = candY;
+            break;
+          }
+        }
+
+        noBtn.style.left = `${chosenX}px`;
+        noBtn.style.top = `${chosenY}px`;
+
+        // Update playful message
+        playfulHint.textContent = PLAYFUL_MESSAGES[noAttempts % PLAYFUL_MESSAGES.length];
+        noAttempts++;
+
+        // Gently grow and pulse YES button
+        yesScale = Math.min(1.36, yesScale + 0.06);
+        yesBtn.style.transform = `scale(${yesScale})`;
+        yesBtn.classList.remove('pulse-attention');
+        void yesBtn.offsetWidth;
+        yesBtn.classList.add('pulse-attention');
+      }
+
+      noBtn.addEventListener('click', moveNoButtonPlayfully);
+
+      // YES Button Celebration & Modal
+      yesBtn.addEventListener('click', () => {
+        document.body.classList.add('said-yes');
+        yesModal.classList.add('open');
+        playfulHint.textContent = '';
+        launchCelebrationParticles();
+      });
+
+      closeModalBtn.addEventListener('click', () => {
+        yesModal.classList.remove('open');
+        foreverBanner.classList.add('visible');
+        noBtn.style.display = 'none';
+        yesBtn.style.transform = 'scale(1.06)';
+        launchCelebrationParticles();
+      });
+
+      // Allow clicking outside modal card to close gracefully too
+      yesModal.addEventListener('click', (e) => {
+        if (e.target === yesModal) {
+          closeModalBtn.click();
+        }
+      });
+
+      /* ----------------------------------------------------------------------
+         9. CONFETTI, HEARTS & FLOWER PETALS CANVAS CELEBRATION
+         ---------------------------------------------------------------------- */
+      const canvas = document.getElementById('celebration-canvas');
+      const ctx = canvas.getContext('2d');
+      let celebrationParticles = [];
+      let celebrationAnimId = null;
+
+      function resizeCanvas() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+      }
+      window.addEventListener('resize', resizeCanvas);
+      resizeCanvas();
+
+      function launchCelebrationParticles() {
+        const colors = ['#BDE0FE', '#A2D2FF', '#355C7D', '#FFB5C8', '#FFD166', '#FFFFFF'];
+        const shapes = ['heart', 'petal', 'confetti'];
+
+        for (let i = 0; i < 130; i++) {
+          celebrationParticles.push({
+            x: Math.random() * canvas.width,
+            y: -20 - Math.random() * canvas.height * 0.4,
+            vx: (Math.random() - 0.5) * 3.5,
+            vy: 2.2 + Math.random() * 3.8,
+            size: 7 + Math.random() * 9,
+            rotation: Math.random() * Math.PI * 2,
+            rotSpeed: (Math.random() - 0.5) * 0.08,
+            color: colors[Math.floor(Math.random() * colors.length)],
+            shape: shapes[Math.floor(Math.random() * shapes.length)],
+            opacity: 1
+          });
+        }
+
+        if (!celebrationAnimId) {
+          animateCelebration();
+        }
+      }
+
+      function drawHeart(ctx, size) {
+        ctx.beginPath();
+        const topCurveHeight = size * 0.3;
+        ctx.moveTo(0, topCurveHeight);
+        ctx.bezierCurveTo(0, 0, -size / 2, 0, -size / 2, topCurveHeight);
+        ctx.bezierCurveTo(-size / 2, (size + topCurveHeight) / 2, 0, (size + topCurveHeight) / 1.3, 0, size);
+        ctx.bezierCurveTo(0, (size + topCurveHeight) / 1.3, size / 2, (size + topCurveHeight) / 2, size / 2, topCurveHeight);
+        ctx.bezierCurveTo(size / 2, 0, 0, 0, 0, topCurveHeight);
+        ctx.closePath();
+        ctx.fill();
+      }
+
+      function animateCelebration() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        celebrationParticles.forEach((p) => {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.rotation += p.rotSpeed;
+
+          if (p.y > canvas.height - 60) {
+            p.opacity -= 0.025;
+          }
+
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.rotation);
+          ctx.globalAlpha = Math.max(0, p.opacity);
+          ctx.fillStyle = p.color;
+
+          if (p.shape === 'heart') {
+            drawHeart(ctx, p.size * 1.3);
+          } else if (p.shape === 'petal') {
+            ctx.beginPath();
+            ctx.ellipse(0, 0, p.size * 0.7, p.size * 0.4, 0, 0, Math.PI * 2);
+            ctx.fill();
+          } else {
+            ctx.fillRect(-p.size / 2, -p.size / 4, p.size, p.size / 2);
+          }
+
+          ctx.restore();
+        });
+
+        celebrationParticles = celebrationParticles.filter((p) => p.opacity > 0 && p.y < canvas.height + 40);
+
+        if (celebrationParticles.length > 0) {
+          celebrationAnimId = requestAnimationFrame(animateCelebration);
+        } else {
+          celebrationAnimId = null;
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
+      }
+    });
+  </script>
+</body>
+</html>
