@@ -1563,7 +1563,7 @@
   </div>
 
   <!-- Background Audio Element (Requires user click to play) -->
-  <audio id="bg-music" src="music/background.mp3" loop preload="none"></audio>
+  <audio id="bg-music" src="background.mp3" loop preload="none"></audio>
 
   <!-- Toast Helper for Audio -->
   <div class="toast-note" id="toast-note" role="status" aria-live="polite"></div>
@@ -1619,14 +1619,14 @@
           <span class="scrapbook-date-tag">First DM ✨</span>
           <div class="photo-frame" id="frame-first-dm">
             <img
-              src="images/first-dm.jpg"
+              src="first-dm.jpg"
               alt="Screenshot DM pertama kepada Amelia Khaerunnisa"
               onerror="this.parentElement.classList.add('is-missing')"
             />
             <div class="photo-placeholder">
               <div class="placeholder-icon">💬💙</div>
               <div class="placeholder-title">Our First Message</div>
-              <span class="placeholder-path">images/first-dm.jpg</span>
+              <span class="placeholder-path">first-dm.jpg</span>
             </div>
           </div>
           <div class="scrapbook-sticker-heart" aria-hidden="true">💙</div>
@@ -1684,14 +1684,14 @@
           <div class="polaroid-pin" aria-hidden="true"></div>
           <div class="photo-frame polaroid-photo-frame" id="frame-first-meeting">
             <img
-              src="images/first-meeting.jpg"
+              src="first-meeting.jpg"
               alt="Foto pertemuan pertama dengan Amelia Khaerunnisa"
               onerror="this.parentElement.classList.add('is-missing')"
             />
             <div class="photo-placeholder">
               <div class="placeholder-icon">📸✨</div>
               <div class="placeholder-title">Our First Meeting</div>
-              <span class="placeholder-path">images/first-meeting.jpg</span>
+              <span class="placeholder-path">first-meeting.jpg</span>
             </div>
           </div>
           <div class="polaroid-footer">
@@ -2124,7 +2124,7 @@
             musicToggle.classList.add('playing');
             musicLabel.textContent = 'Pause Music';
           } catch (err) {
-            showToast('Letakkan file lagu di music/background.mp3 untuk memutar musik 🎵');
+            showToast('No Internet No Musik🎵');
           }
         } else {
           bgMusic.pause();
